@@ -1,0 +1,122 @@
+---
+// Wally-family-style stack: rounded full-width image panels with a dark
+// overlay and a centred, wide-tracked title. Each panel links into the page.
+import { Image } from 'astro:assets';
+import sailing from '../assets/hero/hero-05.jpg';
+import profile from '../assets/gallery/ext-03.jpg';
+import fjord from '../assets/gallery/img-14.jpg';
+import build from '../assets/gallery/img-01.jpg';
+import quay from '../assets/gallery/ext-02.png';
+
+const panels = [
+  { title: 'Specifications', sub: 'Key figures',            href: '#spesifikasjoner', img: profile, pos: 'center 45%' },
+  { title: 'On the water',   sub: 'Gallery',                href: '#galleri',         img: sailing, pos: 'center 35%' },
+  { title: 'Ålesund',        sub: 'Home port',              href: '#galleri',         img: fjord,   pos: 'center 50%' },
+  { title: 'Build history',  sub: 'H. Aaslestad, 2005',     href: '#galleri',         img: build,   pos: 'center 50%' },
+  { title: 'ORC certificate',sub: 'Club Non-Spinnaker 2023',href: '/orc-certificate.html', img: quay, pos: 'center 45%', external: true },
+];
+---
+
+<section id="discover" class="discover">
+  <div class="container">
+    <h2 class="display section-title">Rocky Ocean</h2>
+    <div class="panel-stack">
+      {panels.map((p) => (
+        <a
+          href={p.href}
+          class="panel"
+          {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}
+        >
+          <Image
+            src={p.img}
+            alt=""
+            widths={[800, 1200, 1800]}
+            sizes="(max-width: 1000px) 100vw, 1000px"
+            quality={85}
+            class="panel-img"
+            loading="lazy"
+            style={`object-position: ${p.pos}`}
+          />
+          <span class="panel-overlay" aria-hidden="true"></span>
+          <span class="panel-text">
+            <span class="display panel-title">{p.title}</span>
+            <span class="panel-sub">{p.sub}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .discover { padding: var(--section-pad); padding-top: 2rem; }
+
+  .panel-stack { display: flex; flex-direction: column; gap: 2rem; }
+
+  .panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+    color: #fff;
+  }
+
+  .panel-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .panel-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--panel-overlay);
+    transition: background 0.5s;
+  }
+
+  .panel:hover .panel-img     { transform: scale(1.05); }
+  .panel:hover .panel-overlay { background: rgba(0,0,0,0.3); }
+  .panel:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  .panel-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: center;
+    padding: 0 1.5rem;
+  }
+
+  .panel-title { font-size: clamp(1.2rem, 2.6vw, 1.5rem); }
+
+  .panel-sub {
+    font-size: 0.72rem;
+    letter-spacing: var(--track-nav);
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .panel:hover .panel-sub,
+  .panel:focus-visible .panel-sub { opacity: 1; transform: none; }
+
+  @media (hover: none) {
+    .panel-sub { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 640px) {
+    .panel { height: 220px; }
+    .panel-stack { gap: 1.25rem; }
+  }
+</style>

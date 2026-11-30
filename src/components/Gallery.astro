@@ -55,10 +55,7 @@ const allImages = groups.flatMap(g => g.images);
 <section id="galleri" class="gallery">
   <div class="container">
 
-    <div class="gallery-header">
-      <p class="section-label">Gallery</p>
-      <h2 class="display gallery-title">Rocky Ocean</h2>
-    </div>
+    <h2 class="display section-title">Gallery</h2>
 
     {groups.map((group, gi) => (
       <div class="gallery-group">
@@ -119,45 +116,24 @@ const allImages = groups.flatMap(g => g.images);
     padding: var(--section-pad);
   }
 
-  .gallery-header {
-    margin-bottom: 4rem;
-  }
-
-  .section-label {
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.25rem;
-    font-weight: 400;
-  }
-
-  .gallery-title {
-    font-size: clamp(2rem, 3.5vw, 3.2rem);
-    color: var(--ink);
-    line-height: 1.0;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-
   .gallery-group {
     margin-bottom: 4rem;
   }
 
   .group-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: var(--track-nav);
     text-transform: uppercase;
     color: var(--ink-muted);
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.75rem;
   }
 
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
+    gap: 1rem;
   }
 
   /* First group: larger tiles for the 5 exterior photos */
@@ -178,8 +154,10 @@ const allImages = groups.flatMap(g => g.images);
     display: block;
     overflow: hidden;
     aspect-ratio: 4 / 3;
+    border-radius: calc(var(--radius) * 0.6);
     background: var(--border);
   }
+  .gallery-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
   .gallery-img {
     width: 100%;
@@ -199,7 +177,7 @@ const allImages = groups.flatMap(g => g.images);
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(10, 16, 26, 0.96);
+    background: rgba(0, 0, 0, 0.97);
     display: flex;
     align-items: center;
     justify-content: center;
